@@ -46,3 +46,73 @@ export const getAllProducts = async (req,res) => {
         console.log(error.message)
     }
 }
+
+// http://localhost:3000/project/updateproduct/:id
+
+export const updateProduct = async(req,res)=>{
+    try {
+        const {id} = req.params
+        const {name, price, quantity} = req.body
+        const existingProduct = await Product.findById(id)
+        if(!existingProduct){
+            return res.status(404).json({success:false, message: "Product not found"});
+        }
+            let image = existingProduct.image;
+            if(req.file){
+                image = getImageUrl(req,req.file.filename)
+
+                if(existingProduct.image){
+                    const oldImageName = existingProduct.image.split("/").pop();
+                    const oldImagePath = `./uploads/${oldImageName}`;
+
+                    if(fs.existsSync(oldImagePath)){
+                        fs.unlinkSync(oldImagePath)
+                    }
+            }
+        
+        
+    }
+const updatedProduct = await Product.findByIdAndUpdate(id,{
+    name: name,
+    price: price,
+    quantity: quantity,
+    image: image
+},
+{new:true}
+
+);
+return res.status(200).json({success:true, message: "Product Updated Successfully"})
+}catch (error) {
+        res.send({ErrorMessage: error.message})
+    }
+}
+
+// http://localhost:3000/project/updateproduct/:id
+export const deleteProduct = async(req,res)=>{
+    try {
+        const {id} = req.params
+        const existingProduct = await Product.findByIdAndDelete(id)
+        if(!existingProduct){
+            return res.status(404).json({success:false, message: "Product not found"});
+        }
+            let image = existingProduct.image;
+            if(req.file){
+                image = getImageUrl(req,req.file.filename)
+
+                if(existingProduct.image){
+                    const oldImageName = existingProduct.image.split("/").pop();
+                    const oldImagePath = `./uploads/${oldImageName}`;
+
+                    if(fs.existsSync(oldImagePath)){
+                        fs.unlinkSync(oldImagePath)
+                    }
+            }
+        
+        
+    }
+    return res.send({message: "Product Deleted Successfully"})
+    } catch (error) {
+                res.send({ErrorMessage: error.message})
+
+    }
+}

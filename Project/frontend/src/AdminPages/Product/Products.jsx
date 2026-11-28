@@ -9,14 +9,28 @@ const Products = () => {
             console.log(result.data)
             setProducts(result.data.data)
             setLoading(false)
+            alert(result.data.message)
+
         } catch (error) {
             console.log(error)
             setLoading(false)
         }
     }
+
+  
     useEffect(() => {
         getproducts()
     }, [])
+
+      const deleteProduct = async (id) => {
+        try {
+            const result = await axios.delete(`http://localhost:3000/project/deleteProduct/${id}`)
+            alert(result.data.message)
+            Navigate("/getproduct")
+        } catch (error) {
+            console.log(error)
+        }
+    }
     return (
         <div>
             <div className="container">
@@ -38,11 +52,11 @@ const Products = () => {
                                         <td>{p.price}</td>
                                         <td>{p.quantity}</td>
                                         <td>
-                                            {p.image? (<img  src={p.image} alt="" width={50} height={50} />):(<b style={{"color":"red"}}>Image Not Found</b>)}
+                                            {p.image ? (<img src={p.image} alt="" width={50} height={50} />) : (<b style={{ "color": "red" }}>Image Not Found</b>)}
                                         </td>
                                         <td>
                                             <button className='btn btn-warning'>Edit</button>
-                                            <button className='btn btn-danger'>Delete</button>
+                                            <button className='btn btn-danger' onClick={deleteProduct(p._id)}>Delete</button>
                                         </td>
                                     </tr>
                                 ))}

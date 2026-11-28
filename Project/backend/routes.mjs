@@ -1,7 +1,7 @@
 import express from 'express'
 import { login, signup } from './Controllers/UserController.mjs'
 import uploads from './utils/media.mjs'
-import { createProduct, getAllProducts } from './Controllers/ProductController.mjs'
+import { createProduct, deleteProduct, getAllProducts, updateProduct } from './Controllers/ProductController.mjs'
 
 const myroutes = express.Router()
 //  Authentication
@@ -11,6 +11,9 @@ myroutes.post("/login",login)
 //Product
 myroutes.post("/addproduct", uploads.single("image"), createProduct)
 myroutes.get("/products", getAllProducts)
+myroutes.put("/updateproduct/:id", uploads.single("image"), updateProduct)
+myroutes.delete("/deleteproduct/:id", deleteProduct)
+
 
 
 export default myroutes
