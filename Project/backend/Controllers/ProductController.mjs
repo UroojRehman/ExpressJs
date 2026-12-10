@@ -46,6 +46,24 @@ export const getAllProducts = async (req,res) => {
         console.log(error.message)
     }
 }
+//GetById
+
+export const GetById = async(req,res)=>{
+    try {
+        const {id} = req.params
+        const singleProduct = await Product.findById(id)
+        if(singleProduct){
+        res.status(200).json({success: true, data: singleProduct})
+        }else{
+            res.status(404).json({success: false, message: "No data Found"})
+        }
+    } catch (error) {
+        res.send({message: error.message})
+    }
+}
+
+
+// Update
 
 // http://localhost:3000/project/updateproduct/:id
 
@@ -87,7 +105,7 @@ return res.status(200).json({success:true, message: "Product Updated Successfull
     }
 }
 
-// http://localhost:3000/project/updateproduct/:id
+// http://localhost:3000/project/deleteProduct/:id
 export const deleteProduct = async(req,res)=>{
     try {
         const {id} = req.params

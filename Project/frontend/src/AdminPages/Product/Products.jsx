@@ -56,7 +56,7 @@ const Products = () => {
                                         </td>
                                         <td>
                                             <button className='btn btn-warning'>Edit</button>
-                                            <button className='btn btn-danger' onClick={deleteProduct(p._id)}>Delete</button>
+                                            <button className='btn btn-danger' onClick={()=>{deleteProduct(p._id)}}>Delete</button>
                                         </td>
                                     </tr>
                                 ))}
