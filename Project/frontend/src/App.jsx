@@ -12,6 +12,7 @@ import Login from './Pages/Login/Login'
 import Dashboard from './AdminPages/Dashboard/Dashboard'
 import AddProduct from './AdminPages/Product/AddProduct'
 import Products from './AdminPages/Product/Products'
+import Contact from './Pages/Contact/Contact'
 
 function App() {
   const router = createBrowserRouter([
@@ -22,6 +23,10 @@ function App() {
       {
         path: "/",
         Component: Home,
+      },
+      {
+        path: "/contact",
+        Component: Contact
       }
     ],
     
