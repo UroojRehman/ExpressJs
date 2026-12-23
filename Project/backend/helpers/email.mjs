@@ -6,8 +6,8 @@ export const sendingMail = async(to, subject, text)=>{
             port: 587,
             secure: false,
             auth: {
-                user: "uroojrehman491@gmail.com",
-                pass: "fccfydeurfqmpnyk"
+                user: "your email address",
+                pass: "your app password"
             }
         });
         await transporter.sendMail({
